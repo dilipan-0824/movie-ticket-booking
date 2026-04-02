@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CINEVERSE — Book Your Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --black: #0a0a0f;
+    --dark: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --gold: #e8b85e;
+    --gold-dim: rgba(232,184,94,0.15);
+    --red: #e84545;
+    --white: #f0ede6;
+    --muted: rgba(240,237,230,0.45);
+    --glow: 0 0 40px rgba(232,184,94,0.15);
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+ 
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+ 
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 0.6rem 1.4rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+ 
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 3rem 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, rgba(10,10,15,0.95) 30%, rgba(10,10,15,0.4) 70%),
+      linear-gradient(to top, rgba(10,10,15,1) 0%, transparent 50%);
+    z-index: 1;
+  }
+  .hero-poster {
+    position: absolute; inset: 0;
+    background:
+      url('background.jpeg')
+      center/cover no-repeat;
+    transform: scale(1.04);
+    animation: slowzoom 18s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+  @keyframes slowzoom {
+    from { transform: scale(1.04); }
+    to   { transform: scale(1.1); }
+  }
+ 
+  /* Grain overlay */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0; z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35; pointer-events: none;
+  }
+ 
+  .hero-content { position: relative; z-index: 3; max-width: 640px; }
+ 
+  .now-showing {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    animation: fadein 0.8s ease both;
+  }
+  .now-showing::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--gold);
+  }
+ 
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 9vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    animation: fadein 0.9s 0.1s ease both;
+  }
+  .hero-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.72em;
+  }
+ 
+  .hero-meta {
+    display: flex; align-items: center; gap: 1.4rem;
+    margin: 1.4rem 0 2rem;
+    font-size: 0.82rem; color: var(--muted);
+    animation: fadein 1s 0.2s ease both;
+  }
+  .hero-meta .rating {
+    background: var(--gold); color: var(--black);
+    font-weight: 500; padding: 0.15rem 0.5rem;
+    font-size: 0.75rem; letter-spacing: 0.05em;
+  }
+  .dot { width: 3px; height: 3px; background: var(--muted); border-radius: 50%; }
+  .genre-tag {
+    border: 1px solid var(--border); padding: 0.15rem 0.6rem;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+ 
+  .hero-desc {
+    font-size: 0.92rem; line-height: 1.75; color: var(--muted);
+    max-width: 460px;
+    animation: fadein 1s 0.3s ease both;
+    margin-bottom: 2.2rem;
+  }
+ 
+  .hero-actions { display: flex; gap: 1rem; animation: fadein 1s 0.4s ease both; }
+ 
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    border: none; padding: 1rem 2.2rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: white; opacity: 0; transition: opacity 0.2s;
+  }
+  .btn-primary:hover::after { opacity: 0.15; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(232,184,94,0.3); }
+ 
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border); padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.08em;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+ 
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--gold);
+    padding: 0.6rem 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 4rem;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.15em;
+    color: var(--black);
+  }
+  .ticker-item span { opacity: 0.45; margin: 0 1rem; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+ 
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 3rem; }
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .see-all {
+    color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .see-all:hover { color: var(--gold); border-color: var(--gold); }
+ 
+  /* ── MOVIE CARDS ── */
+  .movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+ 
+  .movie-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .movie-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.5), var(--glow); }
+ 
+  .card-poster {
+    width: 100%; aspect-ratio: 2/3;
+    object-fit: cover; display: block;
+    transition: transform 0.5s;
+    background: #1a1a24;
+  }
+  .movie-card:hover .card-poster { transform: scale(1.04); }
+ 
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,0.97) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.2rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .movie-card:hover .card-overlay { opacity: 1; }
+ 
+  .card-book-btn {
+    background: var(--gold); color: var(--black);
+    border: none; width: 100%; padding: 0.7rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; margin-top: 0.8rem;
+    transition: opacity 0.2s;
+  }
+  .card-book-btn:hover { opacity: 0.88; }
+ 
+  .card-info { padding: 1rem 1rem 1.2rem; }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem; letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+  .card-sub { font-size: 0.75rem; color: var(--muted); display: flex; gap: 0.6rem; align-items: center; }
+  .stars { color: var(--gold); font-size: 0.7rem; letter-spacing: 0.05em; }
+ 
+  /* Placeholder poster backgrounds */
+  .poster-1 { background: linear-gradient(135deg, #1a0a0a 0%, #3d1515 50%, #1a0a0a 100%); }
+  .poster-2 { background: linear-gradient(135deg, #0a0a1a 0%, #151540 50%, #0a0a1a 100%); }
+  .poster-3 { background: linear-gradient(135deg, #0a1a0a 0%, #153d20 50%, #0a1a0a 100%); }
+  .poster-4 { background: linear-gradient(135deg, #1a150a 0%, #3d2d10 50%, #1a150a 100%); }
+  .poster-5 { background: linear-gradient(135deg, #150a1a 0%, #2d1540 50%, #150a1a 100%); }
+  .poster-6 { background: linear-gradient(135deg, #1a0a10 0%, #3d1525 50%, #1a0a10 100%); }
+ 
+  .poster-placeholder {
+    width: 100%; aspect-ratio: 2/3;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .poster-placeholder .film-icon {
+    font-size: 3rem; opacity: 0.3;
+  }
+  .poster-placeholder .ph-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.1em;
+    opacity: 0.4; text-align: center; padding: 0 1rem;
+  }
+ 
+  /* ── SEAT SELECTOR ── */
+  .booking-section { background: var(--dark); }
+  .booking-wrap {
+    display: grid; grid-template-columns: 1fr 360px; gap: 3rem;
+    align-items: start;
+  }
+ 
+  .screen-wrap { margin-bottom: 3rem; text-align: center; }
+  .screen {
+    height: 6px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 0.5rem;
+    max-width: 500px;
+    box-shadow: 0 4px 30px rgba(232,184,94,0.4);
+  }
+  .screen-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+ 
+  .seats-area { max-width: 520px; margin: 0 auto; }
+  .seat-row {
+    display: flex; justify-content: center;
+    gap: 8px; margin-bottom: 8px; align-items: center;
+  }
+  .row-label {
+    width: 18px; font-size: 0.65rem; color: var(--muted);
+    letter-spacing: 0.05em; text-align: right; margin-right: 6px;
+  }
+  .seat {
+    width: 30px; height: 28px; border-radius: 5px 5px 2px 2px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    cursor: pointer; transition: all 0.15s;
+    position: relative;
+  }
+  .seat::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 15%; right: 15%; height: 4px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 0 0 2px 2px;
+  }
+  .seat:hover { background: var(--gold-dim); border-color: var(--gold); transform: scale(1.08); }
+  .seat.selected { background: var(--gold); border-color: var(--gold); }
+  .seat.selected::after { background: rgba(0,0,0,0.15); }
+  .seat.taken { background: rgba(232,69,69,0.12); border-color: rgba(232,69,69,0.3); cursor: not-allowed; }
+  .seat.taken:hover { transform: none; }
+  .seat.premium { border-color: rgba(232,184,94,0.35); }
+ 
+  .seat-gap { width: 20px; }
+ 
+  .seat-legend {
+    display: flex; gap: 2rem; justify-content: center;
+    margin-top: 1.8rem; flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted); }
+  .legend-swatch { width: 18px; height: 16px; border-radius: 3px 3px 1px 1px; border: 1px solid; }
+  .ls-available { background: var(--card); border-color: var(--border); }
+  .ls-selected  { background: var(--gold); border-color: var(--gold); }
+  .ls-taken     { background: rgba(232,69,69,0.12); border-color: rgba(232,69,69,0.3); }
+  .ls-premium   { background: var(--card); border-color: rgba(232,184,94,0.35); }
+ 
+  /* ── BOOKING PANEL ── */
+  .booking-panel {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem; position: sticky; top: 6rem;
+  }
+  .panel-movie { display: flex; gap: 1rem; margin-bottom: 1.8rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--border); }
+  .panel-thumb {
+    width: 64px; height: 90px; object-fit: cover;
+    flex-shrink: 0; background: linear-gradient(135deg, #1a0a0a, #3d1515);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .panel-movie-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.04em; margin-bottom: 0.3rem; }
+  .panel-movie-meta { font-size: 0.75rem; color: var(--muted); line-height: 1.8; }
+ 
+  .panel-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .panel-key { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .panel-val { font-size: 0.88rem; font-weight: 500; }
+ 
+  .time-slots { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+  .time-slot {
+    border: 1px solid var(--border); padding: 0.4rem 0.8rem;
+    font-size: 0.78rem; cursor: pointer; transition: all 0.2s;
+    color: var(--muted);
+  }
+  .time-slot:hover { border-color: var(--gold); color: var(--gold); }
+  .time-slot.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+ 
+  .date-slots { display: flex; gap: 0.5rem; margin-bottom: 1.4rem; overflow-x: auto; padding-bottom: 4px; }
+  .date-slot {
+    flex-shrink: 0; border: 1px solid var(--border); padding: 0.5rem 0.8rem;
+    text-align: center; cursor: pointer; transition: all 0.2s; min-width: 52px;
+  }
+  .date-slot:hover { border-color: var(--gold); }
+  .date-slot.active { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .date-slot .d-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; display: block; line-height: 1; }
+  .date-slot .d-day { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 2px; }
+ 
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.4rem 0; }
+ 
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+  .price-row .pr-label { font-size: 0.78rem; color: var(--muted); }
+  .price-row .pr-val { font-size: 0.9rem; }
+  .price-row.total .pr-label { font-size: 0.85rem; color: var(--white); font-weight: 500; }
+  .price-row.total .pr-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.05em; color: var(--gold); }
+ 
+  .seats-selected-display {
+    background: var(--black); border: 1px solid var(--border);
+    padding: 0.6rem 0.8rem; margin-bottom: 1rem;
+    font-size: 0.78rem; color: var(--muted);
+    min-height: 38px;
+  }
+  .seats-selected-display .seat-tag {
+    display: inline-block; background: var(--gold-dim);
+    border: 1px solid rgba(232,184,94,0.3);
+    color: var(--gold); padding: 0.1rem 0.4rem;
+    font-size: 0.7rem; margin: 2px; border-radius: 2px;
+  }
+ 
+  /* ── EXPERIENCE STRIP ── */
+  .experience-strip {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 3rem;
+  }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--border);
+  }
+  .exp-item {
+    background: var(--black); padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .exp-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+  .exp-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.08em;
+    margin-bottom: 0.5rem; color: var(--white);
+  }
+  .exp-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.7; }
+ 
+  /* ──  SOON ── */
+  .coming-soon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .cs-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 16/9; cursor: pointer;
+    border: 1px solid var(--border);
+  }
+  .cs-card-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.5s;
+  }
+  .cs-card:hover .cs-card-bg { transform: scale(1.06); }
+  .cs-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,15,0.9) 0%, rgba(10,10,15,0.2) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.5rem;
+  }
+  .cs-date {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .cs-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.04em;
+  }
+  .cs-genre { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+  }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 0.12em; color: var(--gold); }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.05em; }
+  .footer-links { display: flex; gap: 4rem; }
+  .footer-col h4 {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.72rem; color: var(--muted);
+  }
+ 
+  /* ── ANIMATIONS ── */
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* ── MODAL ── */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; animation: fadein 0.3s ease; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2.5rem; max-width: 480px; width: 90%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.4rem; cursor: pointer; line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.06em; margin-bottom: 0.3rem;
+  }
+  .modal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .modal-success { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.08em; text-align: center; margin: 1rem 0 0.5rem; }
+  .modal-confirm { font-size: 0.82rem; color: var(--muted); text-align: center; }
+ 
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .hero { padding: 0 1.5rem 4rem; }
+  .booking-wrap { grid-template-columns: 1fr; }
+  .booking-panel { position: static; }
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+  .coming-soon-grid { grid-template-columns: 1fr; }
+  .footer-links { gap: 2rem; flex-wrap: wrap; }
+  .footer-top { flex-direction: column; gap: 2rem; }
+
+  /* Seat map shrink */
+  .seat { width: 22px; height: 20px; }
+  .seat-gap { width: 10px; }
+  .seat-row { gap: 5px; }
+  .seats-area { overflow-x: auto; padding-bottom: 8px; }
+
+  /* Hero text */
+  .hero-title { font-size: clamp(3rem, 12vw, 5rem); }
+  .hero-desc { font-size: 0.85rem; }
+  .hero-actions { flex-direction: column; gap: 0.75rem; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost { width: 100%; text-align: center; }
+
+  /* Booking panel full width */
+  .booking-panel { padding: 1.2rem; }
+
+  /* Experience strip */
+  .experience-strip { padding: 2.5rem 1.5rem; }
+
+  /* Footer bottom */
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+
+  /* Coming soon cards */
+  .cs-card { aspect-ratio: 4/3; }
+}
+
+@media (max-width: 480px) {
+  .nav-logo { font-size: 1.5rem; }
+  .nav-cta { padding: 0.5rem 0.9rem; font-size: 0.72rem; }
+
+  .hero { padding: 0 1rem 3rem; }
+  .hero-meta { flex-wrap: wrap; gap: 0.6rem; }
+
+  .exp-grid { grid-template-columns: 1fr 1fr; }
+  .exp-item { padding: 1.5rem 1rem; }
+  .exp-icon { font-size: 1.6rem; }
+
+  .movies-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+
+  .date-slots { gap: 0.3rem; }
+  .date-slot { min-width: 44px; padding: 0.4rem 0.5rem; }
+  .date-slot .d-num { font-size: 1.1rem; }
+
+  .time-slots { gap: 0.4rem; }
+  .time-slot { padding: 0.35rem 0.6rem; font-size: 0.72rem; }
+
+  .modal { padding: 1.5rem 1.2rem; }
+
+  .footer-links { flex-direction: column; gap: 1.5rem; }
+  .section-title { font-size: 2rem; }
+}
+
+  .pay-option {
+  display: flex; align-items: center; gap: 1rem;
+  border: 1px solid var(--border); padding: 0.9rem 1rem;
+  cursor: pointer; transition: all 0.2s; position: relative;
+}
+.pay-option:hover { border-color: var(--gold); }
+.pay-option.chosen { border-color: var(--gold); background: var(--gold-dim); }
+.pay-icon { font-size: 1.3rem; flex-shrink: 0; }
+.pay-check {
+  margin-left: auto; color: var(--gold);
+  font-size: 1rem; opacity: 0; transition: opacity 0.2s;
+}
+.pay-option.chosen .pay-check { opacity: 1; }
+
+/* ── COMING SOON UPGRADES ── */
+.coming-soon-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.cs-countdown {
+  display: flex; gap: 0.6rem; margin: 0.6rem 0 0.5rem;
+  flex-wrap: wrap;
+}
+.cs-countdown .cd-box {
+  background: rgba(10,10,15,0.7);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.5rem;
+  text-align: center; min-width: 42px;
+}
+.cs-countdown .cd-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem; color: var(--gold);
+  display: block; line-height: 1.1;
+}
+.cs-countdown .cd-lbl {
+  font-size: 0.55rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted);
+  display: block;
+}
+.cs-actions {
+  display: flex; gap: 0.5rem; margin-top: 0.6rem;
+}
+.cs-btn-trailer {
+  background: transparent; color: var(--white);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.06em;
+  cursor: pointer; transition: all 0.2s; flex: 1;
+}
+.cs-btn-trailer:hover { border-color: var(--white); }
+.cs-btn-notify {
+  background: var(--gold-dim); color: var(--gold);
+  border: 1px solid rgba(232,184,94,0.35);
+  padding: 0.4rem 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.06em;
+  cursor: pointer; transition: all 0.2s; flex: 1;
+}
+.cs-btn-notify:hover { background: var(--gold); color: var(--black); }
+.cs-btn-notify.notified {
+  background: rgba(50,200,100,0.15);
+  border-color: rgba(50,200,100,0.4);
+  color: #4caf7d; cursor: default;
+}
+.loc-slot {
+  display: flex; align-items: center; gap: 0.8rem;
+  border: 1px solid var(--border); padding: 0.7rem 0.9rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.loc-slot:hover { border-color: var(--gold); }
+.loc-slot.active { border-color: var(--gold); background: var(--gold-dim); }
+.loc-icon { font-size: 1rem; flex-shrink: 0; }
+.loc-name { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+.loc-sub { font-size: 0.68rem; color: var(--muted); margin-top: 1px; }
+.loc-check { margin-left: auto; color: var(--gold); font-size: 0.9rem; opacity: 0; transition: opacity 0.2s; }
+.loc-slot.active .loc-check { opacity: 1; }
+
+.hamburger {
+  display: none;
+  background: none; border: 1px solid var(--border);
+  color: var(--white); font-size: 1.2rem;
+  padding: 0.35rem 0.6rem; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.hamburger:hover { border-color: var(--gold); color: var(--gold); }
+
+@media (max-width: 900px) {
+  .hamburger { display: block; }
+
+  .nav-links {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,15,0.97);
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem; z-index: 99;
+  }
+  .nav-links.open { display: flex; animation: fadein 0.25s ease; }
+  .nav-links a { font-size: 1.1rem; letter-spacing: 0.15em; }
+}
+
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#top">CINE<span>VERSE</span></a>
+  <ul class="nav-links">
+    <li><a href="#now-showing">Now Showing</a></li>
+    <li><a href="#coming-soon">Coming Soon</a></li>
+    <li><a href="#cinemas">Cinemas</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.8rem;">
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  <button class="nav-cta" onclick="openSignIn()">Sign In</button>
+</div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" style="padding-top:0;">
+  <div class="hero-poster"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="now-showing">Now Showing</div>
+    <h1 class="hero-title">DUNE<br><em>Awakening</em></h1>
+    <div class="hero-meta">
+      <span class="rating">UA</span>
+      <span class="dot"></span>
+      <span>2h 46m</span>
+      <span class="dot"></span>
+      <span class="genre-tag">Sci-Fi</span>
+      <span class="genre-tag">Epic</span>
+    </div>
+    <p class="hero-desc">
+      A mythic and emotionally charged hero's journey as Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Tickets</button>
+      <button class="btn-ghost" onclick="openTrailer()">▶ Watch Trailer</button>
+    </div>
+  </div>
+</section>
+ <!-- TRAILER MODAL -->
+<div class="modal-backdrop" id="trailerBackdrop" onclick="closeTrailer(event)" style="z-index:300;">
+  <div onclick="event.stopPropagation()" style="position:relative;width:90%;max-width:860px;">
+    <button onclick="closeTrailer()" style="position:absolute;top:-2.2rem;right:0;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer;line-height:1;">×</button>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+      <iframe id="trailerFrame"
+        src=""
+        style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</div>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">NOW SHOWING <span>✦</span> DUNE AWAKENING <span>✦</span> OPPENHEIMER <span>✦</span> INTERSTELLAR <span>✦</span> THE BATMAN <span>✦</span> BLADE RUNNER <span>✦</span> GLADIATOR II <span>✦</span> NOW SHOWING <span>✦</span> DUNE AWAKENING <span>✦</span> OPPENHEIMER <span>✦</span> INTERSTELLAR <span>✦</span> THE BATMAN <span>✦</span> BLADE RUNNER <span>✦</span> GLADIATOR II</span>
+  </div>
+</div>
+ 
+<!-- NOW SHOWING -->
+<section id="now-showing">
+  <div class="section-head">
+    <div>
+      <div class="section-label">In Theatres</div>
+      <h2 class="section-title">Now Showing</h2>
+    </div>
+    <a class="see-all" href="#">View All Films →</a>
+  </div>
+  <div class="movies-grid">
+    <!-- Card 1 -->
+    <div class="movie-card">
+      <img class="card-poster" src="dune.jpeg" alt="Dune: Awakening">
+      <div class="card-overlay">
+        <div style="font-size:0.7rem;color:var(--muted);">2h 46m &nbsp;·&nbsp; Sci-Fi</div>
+        <div style="display:flex;gap:0.3rem;margin:0.4rem 0;font-size:0.8rem;color:var(--gold);">★★★★★</div>
+        <button class="card-book-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);margin-top:0.4rem;" onclick="event.stopPropagation();openTrailer('nLyxSDHjbHY')">▶ Trailer</button>
+        <button class="card-book-btn" onclick="selectMovie('DUNE: AWAKENING','dune.jpeg')">Book Now</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">Dune: Awakening</div>
+        <div class="card-sub"><span class="stars">★★★★★</span><span>9.2 &nbsp;·&nbsp; Sci-Fi</span></div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="movie-card">
+      <img class="card-poster" src="interstaller.jpeg" alt="Dune: Awakening">
+      <div class="card-overlay">
+        <div style="font-size:0.7rem;color:var(--muted);">2h 49m &nbsp;·&nbsp; Drama</div>
+        <div style="display:flex;gap:0.3rem;margin:0.4rem 0;font-size:0.8rem;color:var(--gold);">★★★★★</div>
+        <button class="card-book-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);margin-top:0.4rem;" onclick="event.stopPropagation();openTrailer('Lm8p5rlrSkY')">▶ Trailer</button>
+        <button class="card-book-btn" onclick="selectMovie('INTERSTELLAR','interstaller.jpeg')">Book Now</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">Interstellar</div>
+        <div class="card-sub"><span class="stars">★★★★★</span><span>9.0 &nbsp;·&nbsp; Drama</span></div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="movie-card">
+      <img class="card-poster" src="kadaichi vivasayi.jpeg" alt="Dune: Awakening">
+      <div class="card-overlay">
+        <div style="font-size:0.7rem;color:var(--muted);">2h 24m &nbsp;·&nbsp; Drama/Comedy</div>
+        <div style="display:flex;gap:0.3rem;margin:0.4rem 0;font-size:0.8rem;color:var(--gold);">★★★★☆</div>
+        <button class="card-book-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);margin-top:0.4rem;" onclick="event.stopPropagation();openTrailer('cGorkMwcjd4')">▶ Trailer</button>
+        <button class="card-book-btn" onclick="selectMovie('KADAISI VIVASAYI','kadaichi vivasayi.jpeg')">Book Now</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">KADAISI VIVASAYI</div>
+        <div class="card-sub"><span class="stars">★★★★☆</span><span>8.4 &nbsp;·&nbsp; Drama/Comedy</span></div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="movie-card">
+      <img class="card-poster" src="BATMAN.jpeg" alt="Dune: Awakening">
+      <div class="card-overlay">
+        <div style="font-size:0.7rem;color:var(--muted);">2h 56m &nbsp;·&nbsp; Thriller</div>
+        <div style="display:flex;gap:0.3rem;margin:0.4rem 0;font-size:0.8rem;color:var(--gold);">★★★★☆</div>
+        <button class="card-book-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);margin-top:0.4rem;" onclick="event.stopPropagation();openTrailer('NLOp_6uPccQ')">▶ Trailer</button>
+        <button class="card-book-btn" onclick="selectMovie('THE BATMAN','BATMAN.jpeg')">Book Now</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">The Batman</div>
+        <div class="card-sub"><span class="stars">★★★★☆</span><span>8.7 &nbsp;·&nbsp; Thriller</span></div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="movie-card">
+      <img class="card-poster" src="blade runner.jpeg" alt="Dune: Awakening">
+      <div class="card-overlay">
+        <div style="font-size:0.7rem;color:var(--muted);">2h 44m &nbsp;·&nbsp; Neo-Noir</div>
+        <div style="display:flex;gap:0.3rem;margin:0.4rem 0;font-size:0.8rem;color:var(--gold);">★★★★★</div>
+        <button class="card-book-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);margin-top:0.4rem;" onclick="event.stopPropagation();openTrailer('gCcx85zbxz4')">▶ Trailer</button>
+        <button class="card-book-btn" onclick="selectMovie('BLADE RUNNER 2049','blade runner.jpeg')">Book Now</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">Blade Runner 2049</div>
+        <div class="card-sub"><span class="stars">★★★★★</span><span>8.8 &nbsp;·&nbsp; Neo-Noir</span></div>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="movie-card">
+      <img class="card-poster" src="oppenheimer.jpeg" alt="Dune: Awakening">
+      <div class="card-overlay">
+        <div style="font-size:0.7rem;color:var(--muted);">3h 0m &nbsp;·&nbsp; Biography</div>
+        <div style="display:flex;gap:0.3rem;margin:0.4rem 0;font-size:0.8rem;color:var(--gold);">★★★★★</div>
+        <button class="card-book-btn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);margin-top:0.4rem;" onclick="event.stopPropagation();openTrailer('uYPbbksJxIg')">▶ Trailer</button>
+        <button class="card-book-btn" onclick="selectMovie('OPPENHEIMER','oppenheimer.jpeg')">Book Now</button>
+      </div>
+      <div class="card-info">
+        <div class="card-title">Oppenheimer</div>
+        <div class="card-sub"><span class="stars">★★★★★</span><span>9.3 &nbsp;·&nbsp; Biography</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SEAT SELECTION -->
+<section class="booking-section" id="booking">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Reserve Your Seat</div>
+      <h2 class="section-title">Select Seats</h2>
+    </div>
+  </div>
+  <div class="booking-wrap">
+    <!-- Seat Map -->
+    <div>
+      <div class="screen-wrap">
+        <div class="screen"></div>
+        <div class="screen-label">Screen — All eyes this way</div>
+      </div>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;">
+  <div class="seats-area" id="seatsArea" style="min-width:380px;"></div>
+</div>
+      <div class="seat-legend">
+        <div class="legend-item"><div class="legend-swatch ls-available"></div> Available</div>
+        <div class="legend-item"><div class="legend-swatch ls-selected"></div> Selected</div>
+        <div class="legend-item"><div class="legend-swatch ls-taken"></div> Taken</div>
+        <div class="legend-item"><div class="legend-swatch ls-premium"></div> Premium</div>
+      </div>
+    </div>
+ 
+    <!-- Booking Panel -->
+    <div class="booking-panel">
+      <div class="panel-movie">
+        <img id="panelThumb" src="dune.jpeg" alt="Movie Poster" style="width:64px;height:90px;object-fit:cover;flex-shrink:0;">
+        <div>
+          <div class="panel-movie-title" id="panelTitle">Dune: Awakening</div>
+          <div class="panel-movie-meta">
+            IMAX • English<br>
+            Cineverse Grand, Chennai<br>
+            <span style="color:var(--gold);">★ 9.2</span> &nbsp;UA
+          </div>
+        </div>
+      </div>
+ 
+     
+      <div class="panel-row">
+        <span class="panel-key">Date</span>
+      </div>
+      <div class="date-slots">
+        <div class="date-slot active" onclick="selectDate(this)"><span class="d-num">1</span><span class="d-day">APR</span></div>
+        <div class="date-slot" onclick="selectDate(this)"><span class="d-num">2</span><span class="d-day">APR</span></div>
+        <div class="date-slot" onclick="selectDate(this)"><span class="d-num">3</span><span class="d-day">APR</span></div>
+        <div class="date-slot" onclick="selectDate(this)"><span class="d-num">4</span><span class="d-day">APR</span></div>
+        <div class="date-slot" onclick="selectDate(this)"><span class="d-num">5</span><span class="d-day">APR</span></div>
+      </div>
+ 
+      <div class="panel-row">
+        <span class="panel-key">Showtime</span>
+      </div>
+      <div class="time-slots">
+        <div class="time-slot" onclick="selectTime(this)">10:00 AM</div>
+        <div class="time-slot active" onclick="selectTime(this)">1:30 PM</div>
+        <div class="time-slot" onclick="selectTime(this)">5:00 PM</div>
+        <div class="time-slot" onclick="selectTime(this)">9:00 PM</div>
+      </div>
+ 
+      <hr class="divider">
+ 
+      <div class="panel-row">
+        <span class="panel-key">Selected Seats</span>
+      </div>
+      <div class="seats-selected-display" id="selectedDisplay">
+        <span style="opacity:0.5;">No seats selected</span>
+      </div>
+ 
+      <hr class="divider">
+      <div class="price-row"><span class="pr-label">Tickets (<span id="ticketCount">0</span>×)</span><span class="pr-val">₹<span id="ticketPrice">0</span></span></div>
+      <div class="price-row"><span class="pr-label">IMAX Surcharge</span><span class="pr-val">₹<span id="surcharge">0</span></span></div>
+      <hr class="divider">
+      <div class="price-row total"><span class="pr-label">Total</span><span class="pr-val">₹<span id="total">0</span></span></div>
+ 
+      <button class="btn-primary" style="width:100%;margin-top:1.2rem;" onclick="proceedBooking()">
+        Proceed to Payment →
+      </button>
+    </div>
+  </div>
+</div>
+</section>
+ 
+<!-- EXPERIENCE STRIP -->
+<div class="experience-strip" id="experiences">
+  <div class="exp-grid">
+    <div class="exp-item"><span class="exp-icon">📽️</span><div class="exp-title">IMAX Certified</div><p class="exp-desc">Crystal-clear 4K laser projection with full surround audio.</p></div>
+    <div class="exp-item"><span class="exp-icon">🎭</span><div class="exp-title">Dolby Atmos</div><p class="exp-desc">Sound that moves all around you, immersing you completely.</p></div>
+    <div class="exp-item"><span class="exp-icon">🛋️</span><div class="exp-title">Luxury Recliners</div><p class="exp-desc">Premium heated seats with personal armrests and footrests.</p></div>
+    <div class="exp-item"><span class="exp-icon">🍿</span><div class="exp-title">Gourmet F&B</div><p class="exp-desc">Chef-curated menus delivered directly to your seat.</p></div>
+  </div>
+</div>
+ 
+<!-- COMING SOON -->
+<section id="coming-soon">
+  <div class="section-head">
+    <div>
+      <div class="section-label">On The Horizon</div>
+      <h2 class="section-title">Coming Soon</h2>
+    </div>
+    <a class="see-all" href="#">Full Calendar →</a>
+  </div>
+  <div class="coming-soon-grid">
+
+    <!-- Card 1 -->
+    <div class="cs-card">
+      <div class="cs-card-bg" style="background:linear-gradient(135deg,#0d0a1a,#1a102e,#0d0a1a);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌌</div>
+      <div class="cs-overlay">
+        <div class="cs-date">Coming April 18</div>
+        <div class="cs-title">AVATAR: FIRE & ASH</div>
+        <div class="cs-genre">Fantasy · Adventure</div>
+        <div class="cs-countdown" data-date="2026-04-18"></div>
+        <div class="cs-actions">
+          <button class="cs-btn-trailer" onclick="event.stopPropagation()">▶ Trailer</button>
+          <button class="cs-btn-notify" onclick="event.stopPropagation();notifyMe(this,'AVATAR: FIRE & ASH')">🔔 Notify Me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="cs-card">
+      <div class="cs-card-bg" style="background:linear-gradient(135deg,#1a0a0a,#2e1010,#1a0a0a);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">⚡</div>
+      <div class="cs-overlay">
+        <div class="cs-date">Coming May 2</div>
+        <div class="cs-title">THUNDERBOLTS</div>
+        <div class="cs-genre">Action · Marvel</div>
+        <div class="cs-countdown" data-date="2026-05-02"></div>
+        <div class="cs-actions">
+          <button class="cs-btn-trailer" onclick="event.stopPropagation()">▶ Trailer</button>
+          <button class="cs-btn-notify" onclick="event.stopPropagation();notifyMe(this,'THUNDERBOLTS')">🔔 Notify Me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="cs-card">
+      <div class="cs-card-bg" style="background:linear-gradient(135deg,#0a1a0a,#102e10,#0a1a0a);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🌿</div>
+      <div class="cs-overlay">
+        <div class="cs-date">Coming May 23</div>
+        <div class="cs-title">MISSION IMPOSSIBLE 8</div>
+        <div class="cs-genre">Action · Thriller</div>
+        <div class="cs-countdown" data-date="2026-05-23"></div>
+        <div class="cs-actions">
+          <button class="cs-btn-trailer" onclick="event.stopPropagation()">▶ Trailer</button>
+          <button class="cs-btn-notify" onclick="event.stopPropagation();notifyMe(this,'MISSION IMPOSSIBLE 8')">🔔 Notify Me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="cs-card">
+      <div class="cs-card-bg" style="background:linear-gradient(135deg,#1a1000,#2e2000,#1a1000);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4rem;">🤖</div>
+      <div class="cs-overlay">
+        <div class="cs-date">Coming June 6</div>
+        <div class="cs-title">TRANSFORMERS ONE</div>
+        <div class="cs-genre">Sci-Fi · Action</div>
+        <div class="cs-countdown" data-date="2026-06-06"></div>
+        <div class="cs-actions">
+          <button class="cs-btn-trailer" onclick="event.stopPropagation()">▶ Trailer</button>
+          <button class="cs-btn-notify" onclick="event.stopPropagation();notifyMe(this,'TRANSFORMERS ONE')">🔔 Notify Me</button>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
+ <div id="cinemas"></div>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">CINE<span>VERSE</span></div>
+      <div class="footer-tagline">Your Cinema. Elevated.</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Movies</h4>
+        <ul>
+          <li><a href="#">Now Showing</a></li>
+          <li><a href="#">Coming Soon</a></li>
+          <li><a href="#">Premieres</a></li>
+          <li><a href="#">Classics</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cinemas</h4>
+        <ul>
+          <li><a href="#">Chennai</a></li>
+          <li><a href="#">Mumbai</a></li>
+          <li><a href="#">Bangalore</a></li>
+          <li><a href="#">Delhi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Cancellation</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CINEVERSE. All rights reserved.</span>
+    <span>Privacy · Terms · Accessibility</span>
+  </div>
+</footer>
+ 
+<!-- BOOKING MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <!-- STEP 1: Payment Selection -->
+    <div id="paymentStep">
+      <h2 id="modalMovieTitle">Movie Title</h2>
+      <p>Choose your payment method to confirm booking.</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem;">
+        <div class="pay-option" onclick="selectPayment(this,'UPI')">
+          <span class="pay-icon">📱</span>
+          <div>
+            <div style="font-weight:500;font-size:0.88rem;">UPI</div>
+            <div style="font-size:0.72rem;color:var(--muted);">Google Pay, PhonePe, Paytm</div>
+          </div>
+          <span class="pay-check">✓</span>
+        </div>
+        <div class="pay-option" onclick="selectPayment(this,'Net Banking')">
+          <span class="pay-icon">🏦</span>
+          <div>
+            <div style="font-weight:500;font-size:0.88rem;">Net Banking</div>
+            <div style="font-size:0.72rem;color:var(--muted);">All major banks supported</div>
+          </div>
+          <span class="pay-check">✓</span>
+        </div>
+        <div class="pay-option" onclick="selectPayment(this,'Credit / Debit Card')">
+          <span class="pay-icon">💳</span>
+          <div>
+            <div style="font-weight:500;font-size:0.88rem;">Credit / Debit Card</div>
+            <div style="font-size:0.72rem;color:var(--muted);">Visa, Mastercard, RuPay</div>
+          </div>
+          <span class="pay-check">✓</span>
+        </div>
+      </div>
+      <button class="btn-primary" id="payBtn" style="width:100%;opacity:0.4;pointer-events:none;" onclick="confirmPayment()">
+        Pay ₹<span id="modalTotal">0</span> →
+      </button>
+    </div>
+
+    <!-- STEP 2: Confirmed -->
+    <div id="confirmedStep" style="display:none;text-align:center;">
+      <div style="font-size:2.8rem;margin-bottom:1rem;">🎬</div>
+      <h2 style="margin-bottom:0.4rem;">Booking Confirmed!</h2>
+      <p style="margin-bottom:0.5rem;">Your seats have been reserved. Check your email for the e-ticket.</p>
+      <div class="modal-success">✦ Enjoy the Film ✦</div>
+      <div class="modal-confirm" id="confirmedSeats" style="margin-top:0.8rem;"></div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;" id="confirmedPayMethod"></div>
+    </div>
+  </div>
+</div>
+ <!-- SIGN IN MODAL -->
+<div class="modal-backdrop" id="signInBackdrop" onclick="closeSignIn(event)">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:400px;">
+    <button class="modal-close" onclick="closeSignIn()">×</button>
+
+    <div id="signInForm">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your Cineverse account.</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.2rem;">
+        <input id="siEmail" type="email" placeholder="Email address" style="background:var(--black);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        <input id="siPass" type="password" placeholder="Password" style="background:var(--black);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="handleSignIn()">Sign In →</button>
+      <p style="text-align:center;margin-top:1rem;margin-bottom:0;">
+        <span style="font-size:0.78rem;color:var(--muted);">Don't have an account? </span>
+        <a href="#" style="font-size:0.78rem;color:var(--gold);text-decoration:none;" onclick="showSignUp()">Create one</a>
+      </p>
+    </div>
+
+    <div id="signUpForm" style="display:none;">
+      <h2>Create Account</h2>
+      <p>Join Cineverse for a seamless booking experience.</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.2rem;">
+        <input type="text" placeholder="Full name" style="background:var(--black);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        <input type="email" placeholder="Email address" style="background:var(--black);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+        <input type="password" placeholder="Create password" style="background:var(--black);border:1px solid var(--border);color:var(--white);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:100%;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="handleSignUp()">Create Account →</button>
+      <p style="text-align:center;margin-top:1rem;margin-bottom:0;">
+        <span style="font-size:0.78rem;color:var(--muted);">Already have an account? </span>
+        <a href="#" style="font-size:0.78rem;color:var(--gold);text-decoration:none;" onclick="showSignIn()">Sign in</a>
+      </p>
+    </div>
+
+    <div id="signedInMsg" style="display:none;text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:1rem;">👤</div>
+      <h2 style="margin-bottom:0.4rem;">Welcome!</h2>
+      <p id="siWelcomeName" style="margin-bottom:1.2rem;"></p>
+      <button class="btn-primary" style="width:100%;" onclick="handleSignOut()">Sign Out</button>
+    </div>
+  </div>
+</div>
+<script>
+  /* ── SEAT GENERATION ── */
+  const ROWS = ['A','B','C','D','E','F','G','H'];
+  const COLS = 12;
+  const TICKET_PRICE = 350;
+  const IMAX_SURCHARGE = 120;
+  const PREMIUM_ROWS = ['A','B'];
+ 
+  let selectedSeats = [];
+ 
+  const taken = new Set([
+    'B-3','B-4','C-7','C-8','D-2','D-10','E-5','E-6','F-1','F-11','G-3','H-5','H-6','H-7'
+  ]);
+ 
+  function buildSeats() {
+    const area = document.getElementById('seatsArea');
+    ROWS.forEach(row => {
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'seat-row';
+      const lbl = document.createElement('div');
+      lbl.className = 'row-label';
+      lbl.textContent = row;
+      rowDiv.appendChild(lbl);
+      for (let c = 1; c <= COLS; c++) {
+        if (c === 7) {
+          const gap = document.createElement('div');
+          gap.className = 'seat-gap';
+          rowDiv.appendChild(gap);
+        }
+        const id = `${row}-${c}`;
+        const seat = document.createElement('div');
+        seat.className = 'seat';
+        if (PREMIUM_ROWS.includes(row)) seat.classList.add('premium');
+        if (taken.has(id)) { seat.classList.add('taken'); }
+        else {
+          seat.dataset.id = id;
+          seat.addEventListener('click', () => toggleSeat(seat, id));
+        }
+        rowDiv.appendChild(seat);
+      }
+      area.appendChild(rowDiv);
+    });
+  }
+ 
+  function toggleSeat(el, id) {
+    if (el.classList.contains('selected')) {
+      el.classList.remove('selected');
+      selectedSeats = selectedSeats.filter(s => s !== id);
+    } else {
+      if (selectedSeats.length >= 8) return;
+      el.classList.add('selected');
+      selectedSeats.push(id);
+    }
+    updatePanel();
+  }
+ 
+function updatePanel() {
+  const count = selectedSeats.length;
+  const display = document.getElementById('selectedDisplay');
+  if (count === 0) {
+    display.innerHTML = '<span style="opacity:0.5;">No seats selected</span>';
+  } else {
+    display.innerHTML = selectedSeats.map(s =>
+      `<span class="seat-tag">${s}</span>`
+    ).join('');
+  }
+  const ticket = count * TICKET_PRICE;
+  const sur = count > 0 ? IMAX_SURCHARGE : 0;
+  document.getElementById('ticketCount').textContent = count;
+  document.getElementById('ticketPrice').textContent = ticket;
+  document.getElementById('surcharge').textContent = sur;
+  const totalEl = document.getElementById('total');
+  if (totalEl) totalEl.textContent = ticket + sur;
+  console.log('Total:', ticket + sur, '| Element found:', !!totalEl);
+}
+ 
+  /* ── DATE / TIME SELECTION ── */
+  function selectDate(el) {
+    document.querySelectorAll('.date-slot').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function selectTime(el) {
+    document.querySelectorAll('.time-slot').forEach(d => d.classList.remove('active'));
+    el.classList.add('active');
+  }
+ 
+  function selectMovie(title) {
+  document.getElementById('panelTitle').textContent = title;
+  const section = document.getElementById('booking');
+  const y = section.getBoundingClientRect().top + window.pageYOffset - 80;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+  function proceedBooking() {
+  if (selectedSeats.length === 0) {
+    alert('Please select at least one seat.');
+    return;
+  }
+  openModal(document.getElementById('panelTitle').textContent);
+}
+
+  /* ── MODAL ── */
+let chosenPayment = null;
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('chosen'));
+  el.classList.add('chosen');
+  chosenPayment = method;
+  const btn = document.getElementById('payBtn');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+}
+
+function confirmPayment() {
+  if (!chosenPayment) return;
+  document.getElementById('paymentStep').style.display = 'none';
+  document.getElementById('confirmedStep').style.display = 'block';
+  document.getElementById('confirmedSeats').textContent =
+    'Seats: ' + selectedSeats.join(', ');
+  document.getElementById('confirmedPayMethod').textContent =
+    'Paid via ' + chosenPayment;
+}
+
+function openModal(title) {
+  document.getElementById('modalMovieTitle').textContent = title;
+  document.getElementById('modalTotal').textContent =
+    document.getElementById('total').textContent;
+  document.getElementById('paymentStep').style.display = 'block';
+  document.getElementById('confirmedStep').style.display = 'none';
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('chosen'));
+  chosenPayment = null;
+  const btn = document.getElementById('payBtn');
+  btn.style.opacity = '0.4';
+  btn.style.pointerEvents = 'none';
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalBackdrop'))
+    document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+/* ── COUNTDOWN TIMERS ── */
+function updateCountdowns() {
+  document.querySelectorAll('.cs-countdown').forEach(el => {
+    const target = new Date(el.dataset.date);
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) { el.innerHTML = '<span style="color:var(--gold);font-size:0.75rem;letter-spacing:0.1em;">OUT NOW</span>'; return; }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.innerHTML = `
+      <div class="cd-box"><span class="cd-num">${d}</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-box"><span class="cd-num">${h}</span><span class="cd-lbl">Hrs</span></div>
+      <div class="cd-box"><span class="cd-num">${m}</span><span class="cd-lbl">Min</span></div>
+      <div class="cd-box"><span class="cd-num">${s}</span><span class="cd-lbl">Sec</span></div>`;
+  });
+}
+updateCountdowns();
+setInterval(updateCountdowns, 1000);
+
+/* ── NOTIFY ME ── */
+function notifyMe(btn, title) {
+  btn.textContent = '✓ Notified!';
+  btn.classList.add('notified');
+  btn.onclick = null;
+}
+
+/* ── SIGN IN / OUT ── */
+let currentUser = null;
+
+function openSignIn() {
+  if (currentUser) {
+    document.getElementById('signInForm').style.display = 'none';
+    document.getElementById('signUpForm').style.display = 'none';
+    document.getElementById('signedInMsg').style.display = 'block';
+    document.getElementById('siWelcomeName').textContent = 'Signed in as ' + currentUser;
+  } else {
+    document.getElementById('signInForm').style.display = 'block';
+    document.getElementById('signUpForm').style.display = 'none';
+    document.getElementById('signedInMsg').style.display = 'none';
+  }
+  document.getElementById('signInBackdrop').classList.add('open');
+}
+
+function closeSignIn(e) {
+  if (!e || e.target === document.getElementById('signInBackdrop'))
+    document.getElementById('signInBackdrop').classList.remove('open');
+}
+
+function showSignUp() {
+  document.getElementById('signInForm').style.display = 'none';
+  document.getElementById('signUpForm').style.display = 'block';
+}
+
+function showSignIn() {
+  document.getElementById('signUpForm').style.display = 'none';
+  document.getElementById('signInForm').style.display = 'block';
+}
+
+function handleSignIn() {
+  const email = document.getElementById('siEmail').value.trim();
+  if (!email) { alert('Please enter your email.'); return; }
+  currentUser = email;
+  document.querySelector('.nav-cta').textContent = '👤 ' + email.split('@')[0];
+  closeSignIn();
+}
+
+function handleSignUp() {
+  alert('Account created! You can now sign in.');
+  showSignIn();
+}
+
+function handleSignOut() {
+  currentUser = null;
+  document.querySelector('.nav-cta').textContent = 'Sign In';
+  closeSignIn();
+}
+
+/* ── TRAILER ── */
+function openTrailer(videoId) {
+  videoId = videoId || '3_9vCamtuPY';
+  document.getElementById('trailerFrame').src =
+    'https://www.youtube.com/embed/' + videoId + '?autoplay=1';
+  document.getElementById('trailerBackdrop').classList.add('open');
+}
+
+function closeTrailer(e) {
+  if (!e || e.target === document.getElementById('trailerBackdrop')) {
+    document.getElementById('trailerFrame').src = '';
+    document.getElementById('trailerBackdrop').classList.remove('open');
+  }
+}
+
+function selectMovie(title, poster) {
+  document.getElementById('panelTitle').textContent = title;
+  if (poster) document.getElementById('panelThumb').src = poster;
+  const section = document.getElementById('booking');
+  const y = section.getBoundingClientRect().top + window.pageYOffset - 80;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+let selectedLocation = 'Thiruvanmiyur';
+
+function selectLocation(el, name) {
+  document.querySelectorAll('.loc-slot').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+  selectedLocation = name;
+  document.querySelector('.panel-movie-meta').innerHTML =
+    `IMAX • English<br>Cineverse Grand, ${name}<br><span style="color:var(--gold);">★ 9.2</span> &nbsp;UA`;
+}
+
+function toggleMenu() {
+  const menu = document.querySelector('.nav-links');
+  menu.classList.toggle('open');
+  // close when a link is clicked
+  if (menu.classList.contains('open')) {
+    menu.querySelectorAll('a').forEach(a => {
+      a.onclick = () => menu.classList.remove('open');
+    });
+  }
+}
+  buildSeats();
+</script>
+</body>
+</html>
